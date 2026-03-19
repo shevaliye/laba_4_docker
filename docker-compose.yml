@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  server-main:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: server-container
+    ports:
+      - "22123:22123"
+    # ПОЛИТИКА ПЕРЕЗАПУСКА: Сервер будет перезапускаться автоматически
+    restart: always
+    networks:
+      - network-app
+
+  client-alpha:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: client-alpha-container
+    environment:
+      - CLIENT_NAME=Client-Alpha
+      - SERVER_HOST=server-main
+      - SERVER_PORT=22123
+    # ПОЛИТИКА ПЕРЕЗАПУСКА: Клиент будет перезапускаться автоматически
+    restart: always
+    depends_on:
+      - server-main
+    networks:
+      - network-app
+
+  client-beta:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: client-beta-container
+    environment:
+      - CLIENT_NAME=Client-Beta
+      - SERVER_HOST=server-main
+      - SERVER_PORT=22123
+    restart: always
+    depends_on:
+      - server-main
+    networks:
+      - network-app
+
+  client-gamma:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: client-gamma-container
+    environment:
+      - CLIENT_NAME=Client-Gamma
+      - SERVER_HOST=server-main
+      - SERVER_PORT=22123
+    restart: always
+    depends_on:
+      - server-main
+    networks:
+      - network-app
+
+networks:
+  network-app:
+    driver: bridge

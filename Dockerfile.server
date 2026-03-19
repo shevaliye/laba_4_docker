@@ -1,0 +1,9 @@
+FROM python:3.9-slim-buster
+
+WORKDIR /app
+
+COPY server.py .
+
+EXPOSE 22123
+
+CMD ["python", "server.py"]
